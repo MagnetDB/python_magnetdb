@@ -10,7 +10,7 @@ from django.db.models import Q
 from fastapi import APIRouter, Query, HTTPException, Form, Depends, Response
 
 from .serializers import model_serializer
-from ...actions.generate_magnet_directory import generate_magnet_directory
+from ...actions.generate_simulation_config import generate_magnet_config
 from ...dependencies import get_user
 from ...models import Magnet, AuditLog
 from ...models.magnet import MagnetType
@@ -143,7 +143,7 @@ def mdata(id: int, user=Depends(get_user("read"))):
     if not magnet:
         raise HTTPException(status_code=404, detail="Magnet not found")
 
-    data = generate_magnet_directory(id)
+    data = generate_magnet_config(id)
     return {"results": data}
 
 
