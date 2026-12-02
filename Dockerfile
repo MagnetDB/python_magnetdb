@@ -18,7 +18,7 @@
 #   it is only mounted during the RUN steps that access the depot
 
 ARG DEBIAN_DIST=trixie
-ARG MAGNETTOOLS_VERSION=1.2.1-1
+ARG MAGNETTOOLS_VERSION=1.2.4-1
 ARG UV_VERSION=0.12.23
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
@@ -54,7 +54,7 @@ RUN --mount=type=secret,id=lncmi_apt_auth,target=/etc/apt/auth.conf.d/lncmi.conf
     && apt-get install -y --no-install-recommends \
         dpkg-dev build-essential cmake python3-dev pybind11-dev \
         libboost-filesystem-dev libboost-system-dev \
-        libmagnettools-dev=${MAGNETTOOLS_VERSION}
+        libmagnettools-dev=${MAGNETTOOLS_VERSION} libmagnettools1=${MAGNETTOOLS_VERSION}
 COPY --from=uv /uv /usr/local/bin/
 WORKDIR /src
 # reproducible wheel (same hash as long as MAGNETTOOLS_VERSION is unchanged), see uv.lock
