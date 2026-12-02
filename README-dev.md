@@ -88,34 +88,29 @@ chmod 775 ../magnetdb-data/django/uv-cache
 chown -R 5050:5050 ../magnetdb-data/pgadmin-data
 chown -R $(id -u):$(id -g) ../magnetdb-data/django/uv-cache
 ```
-* apt-depot
+* magnettools
 
-The api/worker images build the magnettools python wheel from the LNCMI debian repository.
-Its public key is taken from the `apt-depot` project, which must be cloned next to this repo
-(`../apt-depot/lncmi-repo-ci-public-key.asc`, see `additional_contexts` in the docker-compose files).
-The magnettools version is set by `MAGNETTOOLS_VERSION` in `Dockerfile(-dev)`; after changing it, run
-`uv lock --upgrade-package magnettools` inside the api container.
+The api/worker images take magnettools from the `magnettools-db` image of the LNCMI registry
+(`MAGNETTOOLS_IMAGE` in `Dockerfile(-dev)`, built from my-magnettools `docker/Dockerfile-DB`):
+`libmagnettools1` and its LNCMI-only dependencies come from the local apt repository shipped in that
+image (`/opt/magnettools/debs`), and the python wheel from `/opt/magnettools/wheels` (copied to
+`/opt/wheels`, the flat index of `pyproject.toml`). The LNCMI apt repository and the `apt-depot`
+project are no longer needed to build.
+
+`MAGNETTOOLS_IMAGE` is pinned to a version tag (e.g. `1.2.6-5-amd64`), not `latest-amd64`, since
+`uv.lock` records the magnettools version. To upgrade, change the tag, rebuild, then run
+`uv lock --upgrade-package magnettools` inside the api container. The build uses a local copy of
+the image when there is one, so a host that cannot resolve `registry.lncmig.local` can build once the
+image has been pulled (or loaded) there:
+
+```shell
+docker pull registry.lncmig.local/lncmi/magnettools-db:1.2.6-5-amd64
+```
 
 > **Security**
-> * only the **public** key `lncmi-repo-ci-public-key.asc` is read from `apt-depot`. The build fails if it
->   does not contain the expected primary key (`LNCMI_KEY_FPR` in `Dockerfile(-dev)`, to update only
->   if the primary key changes, not on subkey rotation). Never store private material (signing subkey
->   export, deploy ssh keys, `.envrc`) in `apt-depot` — keep it in `~/.gnupg`, `~/.ssh` or GitHub secrets.
+> * the local apt repository is unsigned (`trusted=yes`): its packages were verified against the LNCMI
+>   repository signature when the `magnettools-db` image was built.
 > * `.dockerignore` excludes the whole repo from the build context (`settings.env`, `.envrc`, certs, ...).
-> * the depot is currently read anonymously. If it ever requires credentials, never pass them as
->   build `args`/`environment`: write an apt [auth.conf](https://manpages.debian.org/apt_auth.conf)
->   outside any repository (`chmod 600`) and give it as a BuildKit secret, it is only mounted while apt
->   accesses the depot and is not stored in the image:
->   ```yaml
->   # docker-compose-*.yml, for web-api and web-worker
->       build:
->         secrets:
->           - lncmi_apt_auth
->   # top level
->   secrets:
->     lncmi_apt_auth:
->       file: ~/.config/lncmi/apt-auth.conf
->   ```
 
 * Certificates
 
