@@ -2,7 +2,7 @@ import tempfile
 
 from python_magnetdb.actions.generate_simulation_config import generate_site_config
 
-from python_magnetsetup.ana import magnet_setup, msite_setup
+from python_magnetsetup.ana import magnet_setup, assembly_setup
 from python_magnetsetup.config import appenv
 
 from python_magnetdb.actions.generate_magnet_directory import generate_magnet_directory
@@ -50,4 +50,4 @@ def get_site_data(site_id):
             optim_repo=data_dir,
         )
         config_data = generate_site_config(site_id)
-        return msite_setup(env, config_data, False)  # True means debug
+        return assembly_setup(env, config_data, False)  # True means debug

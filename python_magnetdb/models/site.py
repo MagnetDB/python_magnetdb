@@ -1,7 +1,7 @@
 from django.db import models
 
-# Import MSite from python_magnetgeo
-from python_magnetgeo.MSite import MSite
+# Import Assembly (formerly MSite) from python_magnetgeo
+from python_magnetgeo.Assembly import Assembly
 
 
 class Site(models.Model):
@@ -19,14 +19,15 @@ class Site(models.Model):
 
     @property
     def geometry_config_to_json(self):
-        """
-        Convert site configuration to JSON string.
+        """Convert site configuration to JSON string.
 
-        Creates a python_magnetgeo MSite object from the site data,
+        Creates a python_magnetgeo Assembly object from the site data,
         and returns the JSON representation using the object's to_json() method.
 
-        Returns:
-            str: JSON string representation of the MSite
+        Returns
+        -------
+        str
+            JSON string representation of the Assembly.
         """
         from python_magnetgeo.deserialize import unserialize_object
         import json
@@ -48,8 +49,8 @@ class Site(models.Model):
             r_offset.append(site_magnet.r_offset)
             paralax.append(site_magnet.parallax)
 
-        # Create MSite object and use its to_json() method
-        obj = MSite(
+        # Create Assembly object and use its to_json() method
+        obj = Assembly(
             name=self.name,
             magnets=magnets,
             screens=screens,
@@ -61,14 +62,15 @@ class Site(models.Model):
 
     @property
     def geometry_config_to_yaml(self):
-        """
-        Convert site configuration to YAML string.
+        """Convert site configuration to YAML string.
 
-        Creates a python_magnetgeo MSite object from the site data,
+        Creates a python_magnetgeo Assembly object from the site data,
         and returns the YAML representation using yaml.dump().
 
-        Returns:
-            str: YAML string representation of the MSite
+        Returns
+        -------
+        str
+            YAML string representation of the Assembly.
         """
         from python_magnetgeo.deserialize import unserialize_object
         import json
@@ -90,8 +92,8 @@ class Site(models.Model):
             r_offset.append(site_magnet.r_offset)
             paralax.append(site_magnet.parallax)
 
-        # Create MSite object and use its to_json() method
-        obj = MSite(
+        # Create Assembly object and use its to_json() method
+        obj = Assembly(
             name=self.name,
             magnets=magnets,
             screens=screens,
