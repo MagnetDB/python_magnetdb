@@ -9,3 +9,4 @@
 [submodule "python_magnetapi"]
 	path = python_magnetapi
 	url = https://github.com/MagnetDB/python_magnetapi.git
+	branch = msite_to_assembly
