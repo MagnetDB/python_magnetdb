@@ -70,24 +70,6 @@
 
     <Card class="mb-6">
       <template #header>
-        Associated Part
-      </template>
-
-      <div v-if="probe.part">
-        <p class="mb-4">
-          <strong>Part:</strong>
-          <router-link :to="{ name: 'part', params: { id: probe.part.id } }" class="link">
-            {{ probe.part.name }}
-          </router-link>
-        </p>
-      </div>
-      <div v-else>
-        <p class="text-gray-500 italic">No associated part</p>
-      </div>
-    </Card>
-
-    <Card class="mb-6">
-      <template #header>
         Coordinates
       </template>
 
@@ -161,7 +143,7 @@ export default {
       let payload = {
         id: this.probe.id,
         name: values.name,
-        type: values.type,
+        type: values.type.value,
         description: values.description,
         labels: values.labels ? values.labels.split(',').map(l => l.trim()) : [],
         metadata: JSON.stringify(values.metadata),

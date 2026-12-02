@@ -24,7 +24,6 @@ class Probe(models.Model):
     description = models.TextField(null=True)
     # add foreignkey for magnet
     magnet = models.ForeignKey("Magnet", on_delete=models.CASCADE, null=False)
-    part = models.ForeignKey("Part", on_delete=models.CASCADE, null=True)
     labels = ArrayField(
         models.CharField(max_length=100),
         size=None,  # No limit on array size

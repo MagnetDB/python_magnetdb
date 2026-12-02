@@ -13,6 +13,7 @@ from .routes.api.magnet_parts import router as api_magnet_parts_router
 from .routes.api.magnets import router as api_magnets_router
 from .routes.api.materials import router as api_materials_router
 from .routes.api.parts import router as api_parts_router
+from .routes.api.probes import router as api_probes_router
 from .routes.api.sessions import router as api_sessions_router
 from .routes.api.site_magnets import router as api_site_magnets_router
 from .routes.api.sites import router as api_sites_router
@@ -34,6 +35,7 @@ app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_credentials=True,
 app.include_router(api_materials_router)
 app.include_router(api_simulations_router)
 app.include_router(api_parts_router)
+app.include_router(api_probes_router)
 app.include_router(api_magnets_router)
 app.include_router(api_sites_router)
 app.include_router(api_attachments_router)
