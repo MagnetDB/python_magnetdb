@@ -67,6 +67,9 @@ dev = [
     "flake8>=6.0",
     "mypy>=1.0",
     "django-stubs>=4.2",
+    "ruff>=0.16.10",
+    "ty>=0.0.85",
+    "bandit[toml]>=1.9.4",
 ]
 
 [tool.uv]
@@ -101,6 +104,66 @@ python_files = ["tests.py", "test_*.py", "*_tests.py"]
 addopts = ""
 # To enable coverage, run: pytest --cov=python_magnetdb --cov=python_magnetgeo --cov-report=html
 
+[tool.ruff]
+# target-version is inferred from requires-python
+line-length = 100
+extend-exclude = [
+    "python_magnetdb/migrations",
+    "python_magnetgeo",
+    "python_magnetsetup",
+    "python_magnetapi",
+    "to_duckdb",
+    "prompts",
+    "data",
+    "web",
+]
+# no __init__.py: needed to resolve relative imports (eg get_user in bugbear settings)
+namespace-packages = [
+    "python_magnetdb/routes",
+    "python_magnetdb/utils",
+    "python_magnetdb/management/commands",
+]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade (security checks: see bandit)
+select = ["E", "W", "F", "I", "B", "UP"]
+# long lines are left to the formatter
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependencies are declared as argument defaults
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Form",
+    "fastapi.File",
+    "fastapi.Body",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.params.Form",
+    "fastapi.params.File",
+    "python_magnetdb.dependencies.get_user",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["python_magnetdb"]
+known-third-party = ["python_magnetgeo", "python_magnetsetup", "python_magnetapi"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+include = ["python_magnetdb", "tests", "manage.py"]
+exclude = ["python_magnetdb/migrations"]
+
+[[tool.ty.overrides]]
+# seed-*.py are run with "python -m": their names are not valid module names,
+# so ty cannot resolve their relative imports
+include = ["python_magnetdb/seeds/**"]
+
+[tool.ty.overrides.rules]
+unresolved-import = "ignore"
+
 [tool.bandit]
 exclude_dirs = [
     "tests",
@@ -113,6 +176,8 @@ exclude_dirs = [
     "venv-systempackages",
     "htmlcov",
     "web",
+    "to_duckdb",
+    "prompts",
 ]
 
 [tool.mypy]

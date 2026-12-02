@@ -5,3 +5,14 @@ repos:
       - id: bandit
         args: ["-c", "pyproject.toml"]
         additional_dependencies: ["bandit[toml]"]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.10
+    hooks:
+      - id: ruff-check
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v0.0.85
+    hooks:
+      # checks the whole project: manual until the existing diagnostics are fixed
+      #   pre-commit run --hook-stage manual ty
+      - id: ty
+        stages: [manual]

@@ -284,6 +284,28 @@ Login with your lemonldap credentials (dwho/dwho)
 Next, load `https://pgadmin.magnetdb-dev.local/` in your web browser
 Change dwho role to "Admin"
 
+# Code quality
+
+`ruff` (lint), `ty` (type checking) and `bandit` (security) are in the `dev` dependency group and
+configured in `pyproject.toml` (`[tool.ruff]`, `[tool.ty]`, `[tool.bandit]`). They check
+`python_magnetdb`, `tests` and `manage.py`; submodules and migrations are excluded.
+
+```shell
+uv run ruff check .            # add --fix for safe automatic fixes
+uv run ty check
+uv run bandit -c pyproject.toml -r .
+```
+
+`pre-commit` runs `bandit` and `ruff check` on the committed files. `ty` checks the whole project,
+so it is a manual hook for now. Like `uv run`, it syncs the project environment and needs the
+magnettools wheel, so run it inside the api container:
+
+```shell
+pre-commit install
+pre-commit run --all-files
+pre-commit run --hook-stage manual ty
+```
+
 # API calls
 
 ## How to get YOUR_TOKEN

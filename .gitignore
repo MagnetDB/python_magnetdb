@@ -55,6 +55,7 @@ ENV/
 .ropeproject
 /site
 .mypy_cache/
+.ruff_cache/
 .vscode/
 *.msh
 *.med

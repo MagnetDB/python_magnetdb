@@ -19,6 +19,8 @@
 				"ms-python.python",
 				"ms-python.vscode-pylance",
 				"ms-python.black-formatter",
+				"charliermarsh.ruff",
+				"astral-sh.ty",
 				"DavidAnson.vscode-markdownlint",
 				"adamvoss.vscode-languagetool",
 				"adamvoss.vscode-languagetool-en"
